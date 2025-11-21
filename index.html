@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boleta de Venta - Criollitos de Jessy</title>
+    <!-- Carga de Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos generales para simular un recibo térmico */
+        body {
+            font-family: 'Consolas', 'Menlo', 'Monaco', monospace; /* Fuente monoespacio */
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            color: #333; /* Color de texto más oscuro */
+        }
+
+        #boleta-container {
+            max-width: 300px; /* Ancho típico de un recibo */
+            width: 100%;
+            background-color: white;
+            padding: 1rem;
+            border-radius: 0; /* Sin bordes redondeados */
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); /* Sutil sombra */
+            line-height: 1.3; /* Espaciado entre líneas */
+            font-size: 0.85rem; /* Tamaño de fuente más pequeño */
+        }
+
+        /* Líneas punteadas */
+        .dashed-line {
+            border-bottom: 1px dashed #ccc;
+            margin: 0.5rem 0;
+        }
+
+        /* Encabezado */
+        .header-text {
+            font-size: 1rem; /* Un poco más grande para el nombre */
+            font-weight: bold;
+        }
+
+        /* Oculta elementos no deseados al imprimir */
+        @media print {
+            body {
+                background-color: white !important;
+                padding: 0;
+                margin: 0;
+            }
+            .print-button-container, .bg-gray-100 {
+                display: none;
+            }
+            #boleta-container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flex flex-col items-center space-y-6 w-full max-w-lg">
+
+        <!-- Contenedor de la Boleta (Lo que se va a imprimir) --><div id="boleta-container">
+            <!-- Encabezado de la Boleta --><div class="text-center pb-2 mb-2">
+                <p class="header-text">CRIOLLITOS DE JESSY</p>
+                <p>RESTAURANT</p>
+                <p>Av. San Juan de Dios 125</p>
+                <p>Tel: 934964439</p>
+            </div>
+            <div class="dashed-line"></div>
+
+            <!-- Datos de la Transacción --><div class="text-center mb-2">
+                <p class="font-bold">BOLETA DE VENTA ELECTRONICA</p>
+                <p class="font-bold">B001-000045305</p>
+            </div>
+            <div class="dashed-line"></div>
+
+            <div class="flex justify-between mb-1">
+                <span>FECHA: 16/11/2025</span>
+                <span>HORA: 2:50:43 p.m.</span>
+            </div>
+            <div class="dashed-line"></div>
+
+            <!-- Detalle de Platos --><div class="mb-2">
+                <!-- Cabecera de la tabla --><div class="flex justify-between font-bold mb-1">
+                    <span class="w-1/2">DESCRIPCION</span>
+                    <span class="w-1/4 text-right">CANT</span>
+                    <span class="w-1/4 text-right">TOTAL</span>
+                </div>
+                <div class="dashed-line"></div>
+
+                <!-- Fila del Pedido Principal --><div class="flex justify-between">
+                    <span class="w-1/2">Pollo al horno con pure</span>
+                    <span class="w-1/4 text-right">50 x 5.00</span>
+                    <span class="w-1/4 text-right">250.00</span>
+                </div>
+
+                <!-- Fila de la Cortesía con la condición añadida --><div class="flex justify-between italic text-green-700 mt-1">
+                    <span class="w-1/2">5 Litros de Chicha</span>
+                    <span class="w-1/4 text-right">CORTESIA</span>
+                    <span class="w-1/4 text-right">0.00</span>
+                </div>
+                
+                <!-- Nota de la cortesía --><p class="text-xs italic text-gray-600 mt-1">
+                    * Cortesía por pedidos > 15 platos.
+                </p>
+            </div>
+            <div class="dashed-line"></div>
+
+            <!-- Totales y Datos de Pago/Reserva --><div class="mb-2">
+                <div class="flex justify-between text-lg font-bold">
+                    <span>****TOTAL:</span>
+                    <span>S/ 250.00</span>
+                </div>
+            </div>
+            <div class="dashed-line"></div>
+
+            <div class="mb-2">
+                <div class="flex justify-between">
+                    <span>PAGADO CON:</span>
+                    <span class="font-bold">EFECTIVO</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>ENTREGA:</span>
+                    <span class="font-bold">28/11/2025 6:00 p.m.</span>
+                </div>
+            </div>
+            <div class="dashed-line"></div>
+
+            <div class="text-center italic text-xs mt-2">
+                <p>*** ¡GRACIAS POR SU PREFERENCIA! ***</p>
+            </div>
+        </div>
+
+        <!-- Contenedor del Botón de Imprimir (Visible solo en pantalla, se oculta al imprimir) --><div class="print-button-container w-full max-w-xs">
+            <button onclick="printReceipt()" 
+                    class="w-full bg-green-500 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg 
+                           transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-300">
+                Imprimir Nota de Venta
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Función de JavaScript para activar la impresión de la página
+        function printReceipt() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
+
